@@ -1,12 +1,12 @@
 class Manzanero < Formula
   desc "Control and inspect Apple devices from terminals and agents"
   homepage "https://github.com/kikeenrique/manzanero"
-  url "https://github.com/kikeenrique/manzanero/releases/download/v0.1.0-beta.4/manzanero-aarch64-apple-darwin.tar.gz"
-  version "0.1.0-beta.4"
-  sha256 "8704bc6ba3f29d7a422d9f7503e2865923789cda9393bb1028b220719457e2ec"
+  url "https://github.com/kikeenrique/manzanero/releases/download/v0.2.0/manzanero-aarch64-apple-darwin.tar.gz"
+  version "0.2.0"
+  sha256 "d5ab97444fd76c10c310bca9ab03ccb99ffdb278c09208ca2742eb1c79e85bd5"
   license "MIT"
 
-  # Releases are GitHub prereleases, which the default strategy skips.
+  # Suffixed tags (-beta.N, -rc.N) are GitHub prereleases, which the default strategy skips.
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+(?:-[\w.]+)?)$/i)
@@ -28,16 +28,20 @@ class Manzanero < Formula
     # The executable finds bundled Swift libraries through @loader_path/lib, so it stays beside lib/.
     libexec.install "manzanero"
     libexec.install "lib" if File.directory?("lib")
+    # The agent skill describes this version; installing.md documents it under libexec.
+    libexec.install "skills"
     bin.install_symlink libexec/"manzanero"
-    pkgshare.install "ThirdParty", "beta-testing.md", "license"
+    pkgshare.install "ThirdParty", "installing.md", "license"
   end
 
   def caveats
     <<~EOS
-      Beta: device controls use installed Apple developer frameworks.
+      Device controls use installed Apple developer frameworks.
       Select Xcode 27 or later (macOS 26.6 or later) and run manzanero doctor.
       Physical UI testing needs pairing, Developer Mode and Enable UI Automation.
-      See the installed beta-testing.md.
+      An agent skill for this version is at #{opt_libexec}/skills/manzanero;
+      copy that folder into the agent's skills directory.
+      See #{opt_pkgshare}/installing.md.
     EOS
   end
 
