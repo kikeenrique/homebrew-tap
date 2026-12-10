@@ -1,9 +1,9 @@
 class Manzanero < Formula
   desc "Control and inspect Apple devices from terminals and agents"
   homepage "https://github.com/kikeenrique/manzanero"
-  url "https://github.com/kikeenrique/manzanero/releases/download/v0.3.0/manzanero-aarch64-apple-darwin.tar.gz"
-  version "0.3.0"
-  sha256 "a96232d232af955a20f9c519304c6b93dfbd3cbfccb12cacaf99f0b68441d237"
+  url "https://github.com/kikeenrique/manzanero/releases/download/v0.4.0/manzanero-aarch64-apple-darwin.tar.gz"
+  version "0.4.0"
+  sha256 "cafe04360273344f779d288ed5a1f7a20602d9e341cb891a4f00c0e7d6f1b2b2"
   license "MIT"
 
   # Suffixed tags (-beta.N, -rc.N) are GitHub prereleases, which the default strategy skips.
