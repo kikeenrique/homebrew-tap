@@ -1,7 +1,7 @@
 class Armador < Formula
   desc "Single entry point for an Apple app's build, test and release tooling"
   homepage "https://github.com/kikeenrique/armador"
-  version "0.1.9"
+  version "2026.12.100"
   license "MIT"
 
   # Suffixed tags (-beta.N, -rc.N) are GitHub prereleases, which the default strategy skips.
@@ -21,8 +21,8 @@ class Armador < Formula
   # fully static (musl) and need no glibc of a given version.
   on_macos do
     on_arm do
-      url "https://github.com/kikeenrique/armador/releases/download/v0.1.9/armador-aarch64-apple-darwin.tar.gz"
-      sha256 "089b88cf396cfbfc6b726bde8f07ec6245081b754f06a5a2d98f73d9674b2641"
+      url "https://github.com/kikeenrique/armador/releases/download/v2026.12.100/armador-aarch64-apple-darwin.tar.gz"
+      sha256 "b163b3dca590cfb717544004568f718fa3bfcbcd1f6c32d9e07b69151520cd9a"
     end
 
     depends_on arch: :arm64
@@ -33,12 +33,12 @@ class Armador < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/kikeenrique/armador/releases/download/v0.1.9/armador-aarch64-unknown-linux-musl.tar.gz"
-      sha256 "5e914031bc636164ddf7ef594a1a89d7c20e13ffc6b4c49de979abeee2221207"
+      url "https://github.com/kikeenrique/armador/releases/download/v2026.12.100/armador-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "365db5793e70c7ffe3520cdbef0f38fee44c899f1ca768f88cd2e366381e9e69"
     end
     on_intel do
-      url "https://github.com/kikeenrique/armador/releases/download/v0.1.9/armador-x86_64-unknown-linux-musl.tar.gz"
-      sha256 "bf8389709ee2eed615fb8a4e651abe7d975515e885919e8727e3052ab5314e19"
+      url "https://github.com/kikeenrique/armador/releases/download/v2026.12.100/armador-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "a6845d516bdeac27706ce161710ba2080d19b019782e07fbd575323146eb7355"
     end
   end
 
