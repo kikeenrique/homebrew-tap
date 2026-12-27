@@ -7,6 +7,9 @@ class GoSwifty < Formula
   depends_on xcode: ["11.4", :build]
 
   def install
+    # With CC and friends set, SwiftPM compiles C targets through Homebrew's compiler shim, which
+    # fails under the Swift Build engine (the default as of Xcode 27.3). Unset, it uses Xcode's clang.
+    %w[CC CXX OBJC OBJCXX].each { |var| ENV.delete(var) }
     system "swift", "build", "--configuration", "release", "--disable-sandbox"
     bin.install ".build/release/GoSwifty" => "go-swifty"
   end
